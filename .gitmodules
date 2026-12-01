@@ -1,0 +1,3 @@
+[submodule "thirdparty/ht"]
+	path = thirdparty/ht
+	url = https://github.com/tsoding/ht.h.git
