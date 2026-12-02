@@ -58,15 +58,19 @@ int main(void)
     
     // ooga-booga    
     long* top_keys = (long*) malloc(TOP_K*sizeof(long));
+    if (!top_keys) { goto alloc_fail; }
     for (int i=0; i < TOP_K; i++) { top_keys[i] = -1L; }
     
     long* bottom_keys = (long*) malloc(BOTTOM_K*sizeof(long));
+    if (!bottom_keys) { goto alloc_fail; }
     for (int i=0; i < BOTTOM_K; i++) { bottom_keys[i] = -1L; }
     
     int* top_freqs = (int*) malloc(TOP_K*sizeof(int));
+    if (!top_freqs) { goto alloc_fail; }
     for (int i=0; i < TOP_K; i++) { top_freqs[i] = 1; }
     
     int* bottom_freqs = (int*) malloc(BOTTOM_K*sizeof(int));
+    if (!bottom_freqs) { goto alloc_fail; }
     for (int i=0; i < BOTTOM_K; i++) { bottom_freqs[i] = max_freq; }
     int least_freq = 1;
     int most_freq = max_freq;
@@ -119,4 +123,7 @@ int main(void)
     
     return 0;
 
+alloc_fail:
+    printf("Failed to allocate memory for most & least frequent arrangement!\n");
+    exit(2);
 }

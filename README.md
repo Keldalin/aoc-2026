@@ -8,8 +8,10 @@ gcc day<day_no>.c -Wall -Wno-unused-function -o <executable>
 ```
 for now)
 
+
 ### 3rd party libs
 
 For brevity, not everything is implemented from scratch
+
 Using:
 - [ht.h](https://github.com/tsoding/ht.h)
