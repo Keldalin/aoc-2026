@@ -50,6 +50,7 @@ int main() {
         printf("Empty file: %s", FILENAME);
         return 2;
     }
+    fclose(stream);
     
     int next_index = -1;
     int curr_index = 0;
@@ -82,6 +83,8 @@ int main() {
             curr_index = next_index;
         }
     }
+    
+    free(counts);
     
     printf("Distance traveled was: %d\n", d);
     printf("Max distance that can be traveled after rearrangement: %d\n", max_d);
